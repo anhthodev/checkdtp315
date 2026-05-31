@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DTP Compare Tool</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="dark">
+    <div class="container">
+      <header>
+        <h1>📝 DTP Compare Tool</h1>
+
+        <div style="display: flex; gap: 10px">
+          <button id="helpToggle">❓</button>
+
+          <button id="layoutToggle">📐</button>
+
+          <button id="themeToggle">☀️</button>
+        </div>
+      </header>
+
+      <div id="helpModal" class="help-modal hidden">
+        <div class="help-content">
+          <div class="help-header">
+            <h2>📖 Hướng Dẫn Sử Dụng</h2>
+            <button id="closeHelp" class="close-btn">✕</button>
+          </div>
+          <div class="help-body">
+            <div class="help-section">
+              <h3>1. Nhập Văn Bản</h3>
+              <p>Nhập văn bản gốc vào ô bên trái và văn bản cần kiểm tra vào ô bên phải.</p>
+            </div>
+            <div class="help-section">
+              <h3>2. Kết Quả So Sánh</h3>
+              <p><span class="error-char-demo">Ô màu đỏ</span> là ký tự thừa hoặc sai. <span class="missing-char-demo"></span> là ký tự thiếu.</p>
+            </div>
+            <div class="help-section">
+              <h3>3. Công Cụ</h3>
+              <p>📐: Chuyển đổi bố cục | ☀️: Chế độ sáng/tối</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-grid">
+        <div class="panel">
+          <h2>📄 Văn Bản Gốc</h2>
+
+          <div class="editor-wrapper">
+            <textarea id="source" placeholder="Nhập văn bản gốc..."></textarea>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>✏️ Văn Bản Kiểm Tra</h2>
+
+          <div class="editor-wrapper">
+            <textarea
+              id="target"
+              placeholder="Nhập văn bản cần so sánh..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="result-header">
+          <h2>📌 Kết Quả</h2>
+
+          <div class="result-actions">
+            <button id="resultToggle" class="toggle-result-btn" title="Ẩn bản gốc và mở rộng bản kiểm tra">➡</button>
+          </div>
+
+          <div class="status-wrap">
+            <div id="statusLight" class="status-light ok"></div>
+
+            <span id="statusText"> Không có lỗi </span>
+          </div>
+        </div>
+
+        <div id="result">
+          <div class="comparison-grid">
+            <div class="comparison-panel">
+              <div class="comparison-title">Bản gốc</div>
+              <div id="resultOriginal" class="result-text"></div>
+            </div>
+
+            <div class="comparison-panel">
+              <div class="comparison-title">Bản kiểm tra</div>
+              <div id="resultChecked" class="result-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>Made by anhthodev 🚀</footer>
+    </div>
+
+    <!-- STICKY HEADER -->
+
+    <div id="stickyHeader" class="sticky-header hidden">
+      <div class="sticky-content">
+        <a id="logoHome" href="#" class="logo-at"> AT </a>
+
+        <div class="spacer"></div>
+
+        <button id="themeToggleSticky">☀️</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
